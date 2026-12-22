@@ -1,0 +1,15 @@
+# Kubernetes & Secrets
+kubeconfig
+*.kubeconfig
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.secret
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
