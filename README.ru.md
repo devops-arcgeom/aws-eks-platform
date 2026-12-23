@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-a"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> cloud &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/cloudflare-zero-trust-edge/blob/main/README.ru.md"><b>cloudflare-zero-trust-edge</b></a>
+  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-a"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> cloud &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/cloudflare-zero-trust-edge/blob/main/README.ru.md"><b>cloudflare-zero-trust-edge</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20БЫСТРЫЙ%20СТАРТ-0066FF?style=for-the-badge" alt="Быстрый старт" /></a>
   <a href="finops/cost-optimization-guide.ru.md"><img src="https://img.shields.io/badge/ГАЙД%20FINOPS-181717?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="Гайд FinOps" /></a>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
 </p>
 
 </div>
@@ -220,7 +220,7 @@ aws-eks-platform/
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-a">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-a">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/cloudflare-zero-trust-edge/blob/main/README.ru.md"><b>cloudflare-zero-trust-edge</b></a> &nbsp;·&nbsp;
   <a href="#deploy">запуск</a> &nbsp;·&nbsp;
@@ -228,7 +228,7 @@ aws-eks-platform/
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: cloud.</b></p>
+<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: cloud.</b></p>
 
 <p><sub>#AWS &nbsp;·&nbsp; #EKS &nbsp;·&nbsp; #Karpenter &nbsp;·&nbsp; #FinOps &nbsp;·&nbsp; #PodIdentity &nbsp;·&nbsp; #WAFv2</sub></p>
 
