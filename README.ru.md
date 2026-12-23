@@ -46,12 +46,12 @@
 
 **Платформенный слой Kubernetes на AWS**, работающий поверх **[terraform-aws-iac](https://github.com/devops-arcgeom/terraform-aws-iac/blob/main/README.ru.md)**. Сочетает отказоустойчивость, отсутствие статичных ключей и заметную экономию бюджета.
 
-| Рычаг экономии / надёжности | Было | **Стало (измеримый эффект)** |
-| :--- | :--- | :--- |
-| **Stateless EC2 Compute** | Статичные группы под пик 24/7 | **45%–70% экономии** (Karpenter Spot + консолидация 30с) |
-| **Non-Prod NAT** | 3 NAT Gateway на dev-кластер | **~66% экономии** (1 NAT в dev + бесплатные S3/DDB endpoints) |
-| **Хранилище и БД** | Старый gp2 и x86-инстансы | **~20% экономии EBS** (gp3) и **15%–25%** на Graviton |
-| **Отказоустойчивость БД** | Ручной фейловер single-AZ | **RTO ~1–2 мин / RPO ≤ 5 мин** (Multi-AZ RDS + PITR 14 дней) |
+| Направление | Результат |
+| :--- | :--- |
+| **Stateless EC2 Compute** | **45%–70% экономии** (Karpenter Spot + консолидация 30с) |
+| **Non-Prod NAT** | **~66% экономии** (1 NAT в dev + бесплатные S3/DDB endpoints) |
+| **Хранилище и БД** | **~20% экономии EBS** (gp3) и **15%–25%** на Graviton |
+| **Отказоустойчивость БД** | **RTO ~1–2 мин / RPO ≤ 5 мин** (Multi-AZ RDS + PITR 14 дней) |
 
 > ☁️ Тег: **cloud** — без зависимостей от on-premises.
 
@@ -60,26 +60,15 @@
 <a id="features"></a>
 ## ✨ Ключевые возможности
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### ⚡ Compute на Karpenter v1
 * **Bottlerocket EC2NodeClass** с шифрованным gp3 (3000 IOPS) и обязательным IMDSv2
 * **Два пула NodePool:** general-purpose (Spot + OD) и critical-ondemand (с taint)
 * **Бюджеты вытеснения** (20% / 1 нода) исключают каскадные рестарты при консолидации
 
-</td>
-<td valign="top" width="50%">
-
 ### 🔐 Вход, доступ и секреты
 * **ALB + WAFv2 Ingress** с редиректом на HTTPS, ACM TLS и target-type ip
 * **EKS Pod Identity** синхронизирует ротируемые пароли RDS из Secrets Manager
 * **Минимальные IAM JSON-политики** для GitHub OIDC и read-only проверки дрифта
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@
 4. **ALB терминирует TLS и WAFv2** и направляет трафик напрямую в pod ENI.
 
 ```mermaid
-flowchart LR
+flowchart TD
     ALB["AWS ALB + WAFv2\n(target-type: ip)"] --> GEN["general-purpose\nSpot + OD (45–70%)"]
     ALB --> CRIT["critical-ondemand\nTainted On-Demand"]
     SYS["System MNG"] -.->|Karpenter v1| GEN & CRIT
@@ -105,47 +94,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Безопасность и надёжность
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔑 IMDSv2 + Bottlerocket
-Минимальная неизменяемая ОС с hop-limit 1 блокирует кражу метаданных через SSRF.
-
-</td>
-<td valign="top" width="50%">
-
-### 🚫 Ноль статичных ключей AWS
-Pod Identity и GitHub OIDC выдают только короткоживущие IAM-токены.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🛡️ WAFv2 + ACM TLS
-HTTPS включён глобально, региональный WAF фильтрует вредоносные запросы.
-
-</td>
-<td valign="top" width="50%">
-
-### 📉 Плавный дренаж Spot
-SQS-очередь прерываний заранее выводит поды до изъятия EC2-ноды.
-
-</td>
-</tr>
-</table>
+* **🔑 IMDSv2 + Bottlerocket** — Минимальная неизменяемая ОС с hop-limit 1 блокирует кражу метаданных через SSRF.
+* **🚫 Ноль статичных ключей AWS** — Pod Identity и GitHub OIDC выдают только короткоживущие IAM-токены.
+* **🛡️ WAFv2 + ACM TLS** — HTTPS включён глобально, региональный WAF фильтрует вредоносные запросы.
+* **📉 Плавный дренаж Spot** — SQS-очередь прерываний заранее выводит поды до изъятия EC2-ноды.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Быстрый старт
 
-| Шаг | Манифест | Проверка |
-| :-: | :--- | :--- |
-| **1** | manifests/karpenter/ | EC2NodeClass и NodePools в статусе Ready |
-| **2** | manifests/eso/aws-secrets-store.yaml | ClusterSecretStore в статусе Valid |
-| **3** | manifests/ingress/alb-ingress.yaml | ALB создан с WAFv2 и TLS |
+| Шаг | Описание |
+| :--- | :--- |
+| **1 · manifests/karpenter/** | EC2NodeClass и NodePools в статусе Ready |
+| **2 · manifests/eso/aws-secrets-store.yaml** | ClusterSecretStore в статусе Valid |
+| **3 · manifests/ingress/alb-ingress.yaml** | ALB создан с WAFv2 и TLS |
 
 <details>
 <summary>📋 <b>Показать команды применения</b></summary>

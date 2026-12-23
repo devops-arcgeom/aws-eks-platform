@@ -46,12 +46,12 @@
 
 The **Kubernetes-side AWS platform layer** running on top of **[terraform-aws-iac](https://github.com/devops-arcgeom/terraform-aws-iac)**. Balances high availability, zero static credentials, and aggressive FinOps savings.
 
-| Cost / Reliability Lever | Before | **After (Measured Impact)** |
-| :--- | :--- | :--- |
-| **Stateless EC2 Compute** | Static peak-sized node groups | **45%–70% savings** via Karpenter Spot + 30s consolidation |
-| **Non-Prod NAT Cost** | 3 NAT gateways per dev cluster | **~66% savings** via single dev NAT + free S3/DDB endpoints |
-| **Storage &amp; Database** | Legacy gp2 + x86 instances | **~20% EBS savings** (gp3) &amp; **15%–25%** Graviton efficiency |
-| **Disaster Recovery** | Manual single-AZ DB failover | **RTO ~1–2 min / RPO ≤ 5 min** (Multi-AZ RDS + 14d PITR) |
+| Area | Result |
+| :--- | :--- |
+| **Stateless EC2 Compute** | **45%–70% savings** via Karpenter Spot + 30s consolidation |
+| **Non-Prod NAT Cost** | **~66% savings** via single dev NAT + free S3/DDB endpoints |
+| **Storage &amp; Database** | **~20% EBS savings** (gp3) &amp; **15%–25%** Graviton efficiency |
+| **Disaster Recovery** | **RTO ~1–2 min / RPO ≤ 5 min** (Multi-AZ RDS + 14d PITR) |
 
 > ☁️ Topic: **cloud** — zero on-premises dependencies.
 
@@ -60,26 +60,15 @@ The **Kubernetes-side AWS platform layer** running on top of **[terraform-aws-ia
 <a id="features"></a>
 ## ✨ Key Features
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### ⚡ Karpenter v1 Compute
 * **Bottlerocket EC2NodeClass** with encrypted gp3 (3000 IOPS) &amp; IMDSv2 enforced
 * **Dual NodePools:** general-purpose (Spot + OD) vs. critical-ondemand (tainted)
 * **Disruption budgets** (20% / 1 node) prevent eviction storms during consolidation
 
-</td>
-<td valign="top" width="50%">
-
 ### 🔐 Ingress, Identity &amp; Secrets
 * **ALB + WAFv2 Ingress** with HTTPS redirect, ACM TLS &amp; direct pod-ENI routing
 * **EKS Pod Identity** syncs auto-rotated RDS credentials from Secrets Manager
 * **Scoped IAM JSON policies** for GitHub OIDC &amp; read-only drift checks
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@ The **Kubernetes-side AWS platform layer** running on top of **[terraform-aws-ia
 4. **ALB terminates TLS &amp; WAFv2** and routes straight to pod ENIs (target-type ip).
 
 ```mermaid
-flowchart LR
+flowchart TD
     ALB["AWS ALB + WAFv2\n(target-type: ip)"] --> GEN["general-purpose\nSpot + OD (45–70% off)"]
     ALB --> CRIT["critical-ondemand\nTainted On-Demand"]
     SYS["System MNG"] -.->|Karpenter v1| GEN & CRIT
@@ -105,47 +94,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Security &amp; Reliability
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔑 IMDSv2 + Bottlerocket
-Immutable minimal OS with hop-limit 1 blocks SSRF credential theft.
-
-</td>
-<td valign="top" width="50%">
-
-### 🚫 Zero Static AWS Keys
-Pod Identity and GitHub OIDC issue exclusively short-lived IAM tokens.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🛡️ WAFv2 + ACM TLS
-HTTPS enforced globally with regional WAF filtering malicious payloads.
-
-</td>
-<td valign="top" width="50%">
-
-### 📉 Graceful Spot Drains
-SQS interruption handling replaces reclaimed nodes cleanly before termination.
-
-</td>
-</tr>
-</table>
+* **🔑 IMDSv2 + Bottlerocket** — Immutable minimal OS with hop-limit 1 blocks SSRF credential theft.
+* **🚫 Zero Static AWS Keys** — Pod Identity and GitHub OIDC issue exclusively short-lived IAM tokens.
+* **🛡️ WAFv2 + ACM TLS** — HTTPS enforced globally with regional WAF filtering malicious payloads.
+* **📉 Graceful Spot Drains** — SQS interruption handling replaces reclaimed nodes cleanly before termination.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Quick Start
 
-| Step | Manifest | Check |
-| :-: | :--- | :--- |
-| **1** | manifests/karpenter/ | EC2NodeClass &amp; NodePools Ready |
-| **2** | manifests/eso/aws-secrets-store.yaml | ClusterSecretStore Valid |
-| **3** | manifests/ingress/alb-ingress.yaml | ALB provisioned with WAFv2 &amp; TLS |
+| Step | Details |
+| :--- | :--- |
+| **1 · manifests/karpenter/** | EC2NodeClass &amp; NodePools Ready |
+| **2 · manifests/eso/aws-secrets-store.yaml** | ClusterSecretStore Valid |
+| **3 · manifests/ingress/alb-ingress.yaml** | ALB provisioned with WAFv2 &amp; TLS |
 
 <details>
 <summary>📋 <b>View Apply Commands</b></summary>
