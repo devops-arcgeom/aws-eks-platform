@@ -17,6 +17,6 @@ Practical levers built into the **Track A · AWS Cloud** blueprints to reduce AW
 
 ## Operating Checklist
 
-* Enforce CPU/memory requests and limits on every pod (via **[helm-platform-charts](https://github.com/devops-arcgeom/helm-platform-charts)**) so Karpenter packs nodes accurately.
+* Enforce CPU/memory requests and limits on every pod (via **[helm-platform-charts](https://github.com/devops-uz-support/helm-platform-charts)**) so Karpenter packs nodes accurately.
 * Review NodePool disruption budgets quarterly to prevent Spot reclaim churn during peak traffic.
 * Tag all Terraform resources via default_tags (Project, Environment, Layer) for clean AWS Cost Explorer chargebacks.

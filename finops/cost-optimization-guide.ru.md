@@ -17,6 +17,6 @@
 
 ## Чек-лист эксплуатации
 
-* Задавайте CPU/memory requests и limits на каждом поде (через **[helm-platform-charts](https://github.com/devops-arcgeom/helm-platform-charts/blob/main/README.ru.md)**) для точной упаковки нод Karpenter.
+* Задавайте CPU/memory requests и limits на каждом поде (через **[helm-platform-charts](https://github.com/devops-uz-support/helm-platform-charts/blob/main/README.ru.md)**) для точной упаковки нод Karpenter.
 * Раз в квартал пересматривайте бюджеты вытеснения NodePool, чтобы избежать шторма рестартов Spot в пики.
 * Проставляйте default_tags (Project, Environment, Layer) в Terraform для прозрачного учёта в AWS Cost Explorer.
